@@ -4,6 +4,8 @@ Notable repository and skill changes are documented here.
 
 ## Unreleased
 
+- Added `experience-engineering` for designing, implementing and verifying user journeys across interfaces, roles and business rules.
+
 - Refresh screenshot baselines for the five-layer Functioning Prototype recipe and current related skills, separate Darwin and Linux captures, and pin CI to Ubuntu 24.04 without changing pixel thresholds.
 
 - Renewed the scoped axe color-contrast adjudication through 2026-11-22 after fresh checks found no independent contrast failures across all 30 route and state scopes; measurement thresholds and human release-evidence requirements remain unchanged.
