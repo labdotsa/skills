@@ -1,6 +1,6 @@
 ---
 name: experience-engineering
-description: Design, implement, or audit platform journeys across screens, roles, states, and underlying business rules. Use when building or simplifying a product flow, unifying repeated interactions, or fixing a UX issue everywhere it occurs across web, native, desktop, API, SDK, or CLI surfaces. Skip isolated styling, brand exploration, and backend work with no user-facing contract change.
+description: Design, implement or audit a user journey across screens, roles, states and business rules. Use for platform redesigns, recurring UI drift, confusing workflows, layout shifts, inconsistent forms or actions, and fixes that must reach every affected surface. Covers web, native, desktop and developer tools. Skip isolated cosmetic edits, branding and internal changes with no user-facing effect.
 metadata:
   author: labdotsa
   category: design
@@ -8,33 +8,29 @@ metadata:
 
 # Experience engineering
 
-Start with a concrete task. Name the actor, what they control, the decision they need to make, the expected result and how they return. Ask what could disappear without losing a capability. Remove needless choices before polishing the controls.
+Describe one task in the user's words. Who acts, on what, in which context, and how will they know it worked? Start with the reported symptom and a working peer when available.
 
-Use the relevant sections of the [platform checklist](references/checklist.md) for every journey. For a whole-platform review, use all seven sections and the [coverage procedure](references/coverage.md). Read the coverage procedure whenever a correction must apply everywhere, crosses interfaces or changes persisted behavior.
+## Choose the mode
 
-## Set the scope
+- **Design** the shortest useful path, its failure paths and acceptance cases. Mark unbuilt behavior as planned.
+- **Audit** without changing the product. Reproduce the issue where possible. Record current and expected behavior, affected entry points, owning files or packages, evidence, proposed fix and retest. Distinguish observations from suspected causes.
+- **Implement** at the shared owner. Migrate affected callers within scope. Preserve intentional differences and test one example that should remain unchanged.
 
-- For a new flow, sketch the shortest path and its failure paths. Specify ownership, shared controls and acceptance cases before implementation. Mark unbuilt behavior as planned.
-- For an audit, reproduce the issue where possible. Report the user consequence, cause, affected surfaces and retest. Keep the product unchanged.
-- For implementation, inspect the current stack, domain language, approved references and working examples. Fix the shared cause and migrate affected callers within scope. Preserve unrelated work. Separate optional redesigns from the requested change.
+## Apply six principles
 
-Use the product's own nouns. A workspace might be a household, repository or local project. Skip concepts the product lacks. Preserve explicit user choices and platform conventions. Treat a later clarification as a refinement of the original rule. Capture both a failing case and an intentional exception.
+1. **Justify every element.** What decision or action does it support? Could a default, existing control or simpler path do the job? Preserve safeguards and compatibility.
+2. **Give each responsibility one owner.** Align navigation, language, data authority and permissions. Separate independent resources even when they appear together.
+3. **Reuse complete interaction patterns.** Compare how siblings compose controls, own spacing and handle state. Shared imports alone prove little.
+4. **Complete the workflow.** Follow prerequisites through configuration, actual use, management, recovery and retirement where applicable. Verify the next step after success.
+5. **Design states and transitions.** Inspect what happens before content settles, while work is pending and when it fails.
+6. **Verify in both directions.** Find every equivalent entry point horizontally. Trace each distinct behavior vertically to its effect and back to the user.
 
-## Work in two directions
+## Use only the relevant guidance
 
-1. **Horizontally**, inventory the same task and interaction across entry points. Search by purpose, labels, actions, native controls, wrappers and duplicate code. Include alternate roles and rarely visited states. A shared import can still have conflicting overrides.
-2. **Vertically**, follow each distinct action through its public inputs, validation, authority, business rule, write or side effect, readback and visible result. Include direct callers that bypass the screen. For a local interaction, follow event, state, rendering, focus and dismissal. Stop where the actual behavior ends.
-3. **Join the results.** Map each surface to the rule it invokes. Distinguish accidental duplication from legitimate differences in permissions, environment or platform. Resolve contradictions at the owner and retest the original symptom plus siblings and exceptions.
+- Read [Structure](references/structure.md) for routes, hierarchy, shared layouts and resource boundaries.
+- Read [Interactions](references/interactions.md) for repeated controls, forms, mutations, loading and recovery.
+- Use [Verification](references/verification.md) to scope a review, test a change or report coverage. Use all three for platform-wide work.
 
-## Choose the smallest useful interaction
+Follow the product's approved examples, vocabulary and platform conventions. Adapt the examples to the task. Use specialist guidance for visual tokens, accessibility, domain modeling or framework mechanics when needed. No companion skill is required.
 
-- Give each task one obvious home. Offer shortcuts to that destination. Keep context through switching, back navigation, refresh and recovery. Prefer direct editing for a small change and a dedicated destination for substantial or shareable work.
-- Keep repeated actions predictable. Use one shared implementation per compatible platform and a common behavioral contract across platforms. Share tokens, validation and domain rules at the appropriate layer. Avoid abstractions that require every caller to override the defaults.
-- Show useful data and the next available action. Distinguish unavailable, exhausted, empty, loading and failed states. Explain consequences before irreversible actions. Preserve accessibility, required consent and meaningful safeguards.
-- When a design exposes an implementation detail, ask whether the user can make a meaningful decision. Derive defaults where safe. Check compatibility before removing any existing capability.
-
-## Finish with evidence
-
-Exercise the relevant checklist cases on the resulting build. For broad work, track the inventory as you go. Report what changed, how the original task now works, what was verified and what remains unobserved. Give counts against explicit totals. Distinguish discovery, implementation, local verification and live verification. Never infer complete coverage from representative screenshots or a passing suite.
-
-Keep changes independently reviewable. Follow the project's checks. Commit, publish, migrate live data or deploy only within authorization.
+Respect the requested scope. Record adjacent findings separately. Keep changes independently reviewable and follow project checks. Commit, publish, migrate live data or deploy only when authorized.

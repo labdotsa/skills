@@ -4,7 +4,7 @@ Notable repository and skill changes are documented here.
 
 ## Unreleased
 
-- Added `experience-engineering` for designing, implementing and verifying user journeys across interfaces, roles and business rules.
+- Added `experience-engineering` with guidance on page structure, shared interactions and end-to-end verification across platforms.
 
 - Refresh screenshot baselines for the five-layer Functioning Prototype recipe and current related skills, separate Darwin and Linux captures, and pin CI to Ubuntu 24.04 without changing pixel thresholds.
 
