@@ -4,6 +4,8 @@ Notable repository and skill changes are documented here.
 
 ## Unreleased
 
+- Fixed the deployed browser check to distinguish the canonical Hoko analytics script from remote presentation assets. Failed requests still fail the check.
+
 - Updated macOS and Linux directory screenshots for the 46th skill and the fifth Design entry. Renewed the scoped axe contrast review through 2027-01-18 after 4,240 measurements across 30 states passed.
 
 - Added `experience-engineering` with guidance on page structure, shared interactions and end-to-end verification across platforms.

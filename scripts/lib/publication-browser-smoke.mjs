@@ -1,5 +1,14 @@
 import { chromium } from "@playwright/test";
 
+export function isRemotePresentation(deployment, profile, url, type) {
+  if (url.origin === deployment.origin) return false;
+  if (profile === "canonical" && deployment.origin === "https://skills.lab.sa"
+    && type === "script" && url.origin === "https://hoko.to" && url.pathname === "/OTa83BOY/analytics.js") {
+    return false;
+  }
+  return ["document", "font", "image", "script", "stylesheet"].includes(type);
+}
+
 export async function smokePublicationBrowser({ deploymentUrl, profile, basePath, providerLabel }) {
   const deployment = normalizeDeploymentUrl(deploymentUrl, basePath, providerLabel);
   const manifestResponse = await fetch(new URL(mountedPath(basePath, "publication-manifest.json"), deployment.origin), {
@@ -17,13 +26,17 @@ export async function smokePublicationBrowser({ deploymentUrl, profile, basePath
   const errors = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
-    const presentation = ["document", "font", "image", "script", "stylesheet"].includes(request.resourceType());
-    if (url.origin !== deployment.origin && presentation) remotePresentationRequests.push(request.url());
+    if (isRemotePresentation(deployment, profile, url, request.resourceType())) {
+      remotePresentationRequests.push(url.origin + url.pathname);
+    }
     if (basePath && url.origin === deployment.origin && !withinBase(url.pathname, basePath)) {
       escapedBaseRequests.push(request.url());
     }
   });
-  page.on("requestfailed", (request) => errors.push(`${request.url()}: ${request.failure()?.errorText ?? "request failed"}`));
+  page.on("requestfailed", (request) => {
+    const url = new URL(request.url());
+    errors.push(`${url.origin}${url.pathname}: ${request.failure()?.errorText ?? "request failed"}`);
+  });
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
     if (message.type() === "error" && !/status (?:of |code: )?404|\b404\b/i.test(message.text())) errors.push(message.text());
