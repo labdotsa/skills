@@ -4,6 +4,8 @@ Notable repository and skill changes are documented here.
 
 ## Unreleased
 
+- Updated macOS and Linux directory screenshots for the 46th skill and the fifth Design entry. Renewed the scoped axe contrast review through 2027-01-18 after 4,240 measurements across 30 states passed.
+
 - Added `experience-engineering` with guidance on page structure, shared interactions and end-to-end verification across platforms.
 
 - Refresh screenshot baselines for the five-layer Functioning Prototype recipe and current related skills, separate Darwin and Linux captures, and pin CI to Ubuntu 24.04 without changing pixel thresholds.
